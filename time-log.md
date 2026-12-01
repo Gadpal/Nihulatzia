@@ -8,13 +8,14 @@ Effort tracking per phase. No fixed deadline; daily availability varies (about 3
 | 2026-11-15 | 1: Inception | App name chosen, Vision & Scope approved (gate) | ~5m | |
 | 2026-11-15 | 1: Inception | GitHub repository setup: upload, Milestones, Labels, Project board | ~25m | Missing .github folder fixed manually |
 | 2026-11-15 | 2: Requirements | Status rules and requirement questions, SRS draft v0.1 | ~20m | |
+| 2026-11-15 | 2: Requirements | Open questions closed, SRS v0.2, 68 Gherkin scenarios | ~15m | |
 
 ## Totals per phase
 
 | Phase | Total |
 |---|---|
 | 1: Inception & Planning | ~1h 30m |
-| 2: Requirements | ~20m |
+| 2: Requirements | ~35m |
 | 3: Design | |
 | 4: Implementation | |
 | 5: Testing | |

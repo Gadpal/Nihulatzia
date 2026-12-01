@@ -46,3 +46,13 @@ Every product and technical decision, with its rationale, so nothing gets silent
 | DEC-38 | 2026-11-15 | Title limit: 150 characters for tasks and sub-tasks | A full sentence without excessive wrapping on a phone | Approved |
 | DEC-39 | 2026-11-15 | Empty-state message: "תתחיל כאן..." | | Approved |
 | DEC-40 | 2026-11-15 | First launch shows an empty list, no sample data | Sample data would become clutter to delete | Approved |
+| DEC-41 | 2026-11-15 | New tasks are added at the top of the list | Immediately visible after adding | Approved |
+| DEC-42 | 2026-11-15 | A Done recurring task stays visible (struck through) until its next occurrence | The user sees what is coming back | Approved |
+| DEC-43 | 2026-11-15 | A restored archived task returns to the top of the list as To do; its sub-tasks keep their statuses | | Approved |
+| DEC-44 | 2026-11-15 | Sub-task deletion has the same 8-second Undo as tasks | Consistency | Approved |
+| DEC-45 | 2026-11-15 | Portrait orientation only | | Approved |
+| DEC-46 | 2026-11-15 | The default project is named "המשימות שלי" | | Approved |
+| DEC-47 | 2026-11-15 | Archive is reached from a top-bar menu in the MVP; temporary until the bottom menu (F-12) | No bottom menu in the MVP | Approved |
+| DEC-48 | 2026-11-15 | ST-08: deleting the last open sub-task completes the task when at least one Done sub-task remains | Consistent with ST-01 | Approved |
+| DEC-49 | 2026-11-15 | Undo reverts the whole action, including status changes made by rules (e.g. ST-08) | Undo must return to the exact previous state | Proposed |
+| DEC-50 | 2026-11-15 | Feature files refer to UI text by string-resource keys (e.g. `empty_state_start_here`), never by the Hebrew text itself; Hebrew test titles live in `features/test-data.md` | Test code stays English-only; Hebrew copy can change without breaking tests | Proposed |

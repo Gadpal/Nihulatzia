@@ -5,7 +5,7 @@
 | **Product** | Nihulatzia (ניהולציה) |
 | **Document ID** | DOC-02 |
 | **Phase** | 2: Requirements Analysis |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Status** | Draft, awaiting review (5-perspective review) and Product Owner approval |
 | **Scope** | MVP v1.0 (F-01 to F-09) |
 | **Date** | 2026-11-15 |
@@ -76,7 +76,7 @@ A single user (the Product Owner), using the app as a personal task manager thro
 
 | ID | Requirement | Source | Pri | Ver |
 |---|---|---|---|---|
-| REQ-001 | On first launch, the app shall create exactly one project, which is the only project in the MVP | F-01 | M | T |
+| REQ-001 | On first launch, the app shall create exactly one project, named "המשימות שלי" and shown in the top bar. It is the only project in the MVP | F-01, DEC-46 | M | T |
 | REQ-002 | The app shall open directly on the task list of the default project | F-01 | M | T |
 | REQ-003 | On first launch, the task list shall be empty (no sample data) | DEC-40 | M | T |
 | REQ-004 | When the task list contains no tasks, the app shall show an empty-state message reading "תתחיל כאן..." that points to the add-task action | DEC-39 | M | T |
@@ -87,12 +87,12 @@ A single user (the Product Owner), using the app as a personal task manager thro
 |---|---|---|---|---|
 | REQ-010 | The user shall be able to create a task by entering a title | F-02 | M | T |
 | REQ-011 | A new task shall have status To do | F-02 | M | T |
-| REQ-012 | A new task shall be added at the top of the list (OI-06) | F-02 | M | T |
+| REQ-012 | A new task shall be added at the top of the list | DEC-41 | M | T |
 | REQ-013 | A title consisting only of whitespace shall not create a task; leading and trailing whitespace shall be trimmed | F-02 | M | T |
 | REQ-014 | A task title shall be limited to 150 characters; input beyond 150 shall not be accepted, and pasted text shall be truncated to 150 | DEC-38 | M | T |
 | REQ-015 | The user shall be able to rename a task. The same rules as REQ-013 and REQ-014 apply; an empty rename shall restore the previous title | F-02 | M | T |
 | REQ-016 | The user shall be able to delete a task without a confirmation dialog. Deleting a task deletes its sub-tasks (ST-05) | DEC-35 | M | T |
-| REQ-017 | After a deletion, the app shall show an Undo action for 8 seconds. Undo shall restore the item exactly: title, status, position, sub-tasks, and recurrence | DEC-35 | M | T |
+| REQ-017 | After a deletion, the app shall show an Undo action for 8 seconds. Undo shall revert the whole action: the deleted item exactly as it was (title, status, position, sub-tasks, recurrence) and any status change that rules made because of the deletion | DEC-35, DEC-49 | M | T |
 | REQ-018 | Only the most recent deletion can be undone. A new deletion while Undo is shown shall make the previous deletion final | DEC-35 | M | T |
 | REQ-019 | Titles shall support Hebrew, English, digits, and emoji, including mixed-direction text, and shall display in the correct reading order | DEC-12 | M | T |
 
@@ -102,7 +102,7 @@ A single user (the Product Owner), using the app as a personal task manager thro
 |---|---|---|---|---|
 | REQ-030 | The user shall be able to add a sub-task to a task by entering a title. REQ-013 and REQ-014 apply | F-03 | M | T |
 | REQ-031 | A new sub-task shall have status To do and shall be added at the end of its task's sub-task list | F-03 | M | T |
-| REQ-032 | The user shall be able to rename and delete a sub-task. REQ-015, REQ-017, and REQ-018 apply (OI-09) | F-03 | M | T |
+| REQ-032 | The user shall be able to rename and delete a sub-task. REQ-015, REQ-017, and REQ-018 apply | DEC-44 | M | T |
 | REQ-033 | Sub-tasks shall be displayed grouped under their parent task | F-03 | M | D |
 | REQ-034 | A sub-task shall not be able to contain sub-tasks (maximum depth: project → task → sub-task) | DEC-02 | M | T |
 
@@ -145,7 +145,7 @@ The rules are defined in §4 (ST-01 to ST-10). Each rule is a requirement.
 | REQ-072 | Recurrence shall be available on tasks only, not on sub-tasks | DEC-37 | M | T |
 | REQ-073 | A recurring task shall show a recurrence indicator in the list | F-07 | M | D |
 | REQ-074 | When a recurring task becomes Done, the app shall create an archive record of that occurrence (title, sub-task titles, completion date and time) | DEC-20 | M | T |
-| REQ-075 | A Done recurring task shall stay in its list position, shown as Done, until its next occurrence day (OI-07) | DEC-20 | M | T |
+| REQ-075 | A Done recurring task shall stay in its list position, shown as Done, until its next occurrence day | DEC-20, DEC-42 | M | T |
 | REQ-076 | At the day rollover into an occurrence day, a Done recurring task shall reset to To do, together with all its sub-tasks, keeping its list position | DEC-20, DEC-36 | M | T |
 | REQ-077 | If several occurrence days passed since the last rollover, the reset shall happen once | DEC-20 | M | T |
 | REQ-078 | A recurring task that is not Done at an occurrence day shall stay unchanged (no reset, no duplicate) | DEC-20 | M | T |
@@ -157,8 +157,8 @@ The rules are defined in §4 (ST-01 to ST-10). Each rule is a requirement.
 |---|---|---|---|---|
 | REQ-080 | A non-recurring Done task shall stay in the list until the next day rollover, and shall then move to the archive together with its sub-tasks | DEC-33 | M | T |
 | REQ-081 | A task reopened before the day rollover shall not be archived | DEC-33 | M | T |
-| REQ-082 | The archive shall be reachable from the task list screen (OI-12) and shall list archived items newest first, each with its completion date | F-08 | M | T |
-| REQ-083 | The user shall be able to restore an archived task to the task list. A restored task is placed at the top of the list with status To do; its sub-tasks keep their statuses (OI-08) | DEC-34 | M | T |
+| REQ-082 | The archive shall be reachable from a menu in the top bar of the task list screen (temporary until the bottom menu, F-12) and shall list archived items newest first, each with its completion date | F-08, DEC-47 | M | T |
+| REQ-083 | The user shall be able to restore an archived task to the task list. A restored task is placed at the top of the list with status To do; its sub-tasks keep their statuses | DEC-34, DEC-43 | M | T |
 | REQ-084 | Occurrence records of recurring tasks shall be view-only (cannot be restored) | DEC-20 | M | T |
 | REQ-085 | Archived items shall be permanently deleted 30 days after being archived. In the MVP the period is fixed; it becomes configurable with the Settings screen (F-12) | DEC-05 | M | T |
 | REQ-086 | Purging shall be evaluated at every day rollover | DEC-05 | M | T |
@@ -177,7 +177,7 @@ The rules are defined in §4 (ST-01 to ST-10). Each rule is a requirement.
 |---|---|---|---|---|
 | REQ-100 | All UI text shall be in Hebrew, with a right-to-left layout | DEC-12 | M | I |
 | REQ-101 | The app shall always use a light theme, regardless of the system dark-mode setting | DEC-08 | M | T |
-| REQ-102 | The app shall run in portrait orientation only (OI-10) | | M | T |
+| REQ-102 | The app shall run in portrait orientation only | DEC-45 | M | T |
 
 ---
 
@@ -208,7 +208,7 @@ stateDiagram-v2
 | ST-05 | A task is deleted | | All its sub-tasks are deleted |
 | ST-06 | A task changes from Done to To do (by tap) | | Sub-tasks keep their statuses; ST-01 is not re-applied |
 | ST-07 | A sub-task is added | The task is Done | The task becomes In progress |
-| ST-08 | A sub-task is deleted | At least one sub-task remains, and all remaining sub-tasks are Done | The task becomes Done *(proposed, OI-13)* |
+| ST-08 | A sub-task is deleted | At least one sub-task remains, and all remaining sub-tasks are Done | The task becomes Done (DEC-48) |
 | ST-09 | | The task has no sub-tasks | The task's status changes only by the user |
 | ST-10 | Any rule result | | A status change produced by a rule does not trigger further rules (no chains) |
 
@@ -246,20 +246,8 @@ Physical schema is defined in Phase 3. The MVP must persist at least:
 
 ## 7. Open Questions
 
-Resolved from Vision & Scope: OI-02 → DEC-28; OI-03 → DEC-20.
-
-| ID | Question | Proposed answer |
-|---|---|---|
-| OI-04 | Time estimate: show a total per project? | Post-MVP, decide with F-16 |
-| OI-05 | Notes / description in the MVP? | Post-MVP (F-17) |
-| OI-06 | New tasks at the top or bottom of the list? | Top |
-| OI-07 | Between occurrences, show a Done recurring task (struck through) or hide it? | Show |
-| OI-08 | Restored task: position and status? | Top of the list, To do, sub-tasks unchanged |
-| OI-09 | Undo for sub-task deletion too? | Yes, same mechanism |
-| OI-10 | Portrait only? | Yes |
-| OI-11 | Default project name (shown in the top bar) | "המשימות שלי" |
-| OI-12 | Archive entry point in the MVP (no bottom menu yet) | Menu in the top bar |
-| OI-13 | ST-08: deleting the last open sub-task completes the task? | Yes |
+All open questions are resolved. OI-02 → DEC-28, OI-03 → DEC-20, OI-06 to OI-13 → DEC-41 to DEC-48.
+OI-04 (time estimate totals) and OI-05 (notes) move to the roadmap with F-16 and F-17.
 
 ---
 

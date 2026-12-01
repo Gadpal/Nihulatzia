@@ -17,13 +17,13 @@ Legend: `[x]` done · `[ ]` open · ⏳ current phase · ✋ gate (Product Owner
 - [x] ✋ Gate: Vision & Scope approved (2026-11-15)
 
 ## Phase 2: Requirements Analysis ⏳
-- [x] Software Requirements Specification (SRS) draft v0.1 ([DOC-02](02-srs.md))
+- [x] Software Requirements Specification (SRS) v0.2 ([DOC-02](02-srs.md))
 - [x] Status transition table (incl. propagation edge cases), SRS §4
-- [ ] User stories and Gherkin scenarios per requirement
+- [x] Gherkin scenarios per requirement: 68 scenarios, 10 feature files ([features](../features/))
 - [ ] Requirements review through 5 perspectives: PM → Project Manager → BE → FE → UX
 - [ ] MoSCoW prioritization; MVP frozen
-- [ ] Resolve open items (OI-02, OI-03 done; OI-04 to OI-13 open)
-- [ ] Traceability: scope → requirements
+- [x] Resolve open items (all resolved: DEC-20, DEC-28, DEC-41 to DEC-48)
+- [x] Traceability: scope → requirements → Gherkin
 - [ ] ✋ Gate: requirements approved
 
 ## Phase 3: Design
